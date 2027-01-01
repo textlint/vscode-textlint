@@ -1,7 +1,7 @@
 import { NotificationType } from "vscode-jsonrpc";
 
-export type RunMode = "onSave" | "onType";
-export type TraceMode = "off" | "messages" | "verbose";
+type RunMode = "onSave" | "onType";
+type TraceMode = "off" | "messages" | "verbose";
 
 export interface ServerInitializationOptions {
   readonly configPath: string | null;
