@@ -13,7 +13,6 @@
         "--disable-extensions"
       ],
       "outFiles": ["${workspaceFolder}/dist/*.js"],
-      "stopOnEntry": false,
       "sourceMaps": true,
       "preLaunchTask": "npm: watch"
     },
@@ -28,7 +27,6 @@
         "--disable-extensions"
       ],
       "outFiles": ["${workspaceFolder}/dist/*.js"],
-      "stopOnEntry": false,
       "sourceMaps": true,
       "preLaunchTask": "npm: watch"
     },
@@ -37,7 +35,6 @@
       "request": "attach",
       "name": "Attach to Server",
       "address": "localhost",
-      "protocol": "inspector",
       "port": 6011,
       "sourceMaps": true,
       "outFiles": ["${workspaceFolder}/dist/*.js"]
