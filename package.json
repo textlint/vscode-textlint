@@ -61,7 +61,7 @@
     "oxfmt": "^0.64.0",
     "oxlint": "^1.79.0",
     "oxlint-tsgolint": "^7.0.2001",
-    "rimraf": "^3.0.2",
+    "rimraf": "^6.1.7",
     "sort-package-json": "^1.52.0",
     "textlint": "^15.7.1",
     "textlint-filter-rule-comments": "^1.2.2",
