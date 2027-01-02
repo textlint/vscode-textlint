@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "textlint configuration",
+  "description": "JSON Schema for textlint configuration files (.textlintrc, .textlintrc.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema URI for this configuration file."
+    },
+    "plugins": {
+      "description": "Processor plugins for additional file formats, specified as a list of plugin names or an object mapping plugin names to booleans or option objects.",
+      "oneOf": [
+        {
+          "type": "array",
+          "description": "List of textlint plugin names to enable.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        {
+          "type": "object",
+          "description": "Map of textlint plugin names to booleans or plugin option objects.",
+          "additionalProperties": {
+            "$ref": "#/definitions/pluginConfig"
+          }
+        }
+      ]
+    },
+    "filters": {
+      "type": "object",
+      "description": "Filter rules that suppress or filter messages reported by linting rules.",
+      "additionalProperties": {
+        "$ref": "#/definitions/filterConfig"
+      }
+    },
+    "rules": {
+      "type": "object",
+      "description": "Linting rules and rule presets enabled or configured for textlint.",
+      "additionalProperties": {
+        "$ref": "#/definitions/ruleConfig"
+      }
+    }
+  },
+  "definitions": {
+    "pluginConfig": {
+      "oneOf": [
+        {
+          "type": "boolean",
+          "description": "Enable (true) or disable (false) this plugin."
+        },
+        {
+          "type": "object",
+          "description": "Plugin-specific options object.",
+          "additionalProperties": true
+        }
+      ]
+    },
+    "filterConfig": {
+      "oneOf": [
+        {
+          "type": "boolean",
+          "description": "Enable (true) or disable (false) this filter rule."
+        },
+        {
+          "type": "object",
+          "description": "Filter rule options object.",
+          "additionalProperties": true
+        }
+      ]
+    },
+    "ruleConfig": {
+      "oneOf": [
+        {
+          "type": "boolean",
+          "description": "Enable (true) or disable (false) this rule or rule preset."
+        },
+        {
+          "type": "object",
+          "description": "Rule options object or rule preset overrides.",
+          "properties": {
+            "severity": {
+              "type": "string",
+              "enum": ["error", "warning", "info"],
+              "description": "Severity level for diagnostics reported by this rule."
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    }
+  }
+}
