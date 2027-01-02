@@ -5,7 +5,6 @@
     "rewriteRelativeImportExtensions": true,
     "target": "ES2023",
     "strict": true,
-    "esModuleInterop": true,
     "outDir": "out",
     "rootDir": ".",
     "lib": ["ES2023", "DOM"],
