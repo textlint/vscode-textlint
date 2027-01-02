@@ -76,7 +76,7 @@ export function extensionInternals(): ExtensionInternal {
   return internals;
 }
 
-export function getWorkspaceRoot(): string {
+function getWorkspaceRoot(): string {
   const folders = workspace.workspaceFolders;
   if (!folders) {
     throw new Error("Workspace folder not found");
