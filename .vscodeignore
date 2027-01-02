@@ -5,3 +5,4 @@
 !LICENSE
 !textlint-icon_128x128.png
 !dist/*.js
+!schemas/textlintrc.schema.json

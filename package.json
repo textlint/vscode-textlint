@@ -28,7 +28,7 @@
     "pretest:e2e": "npm run type-check && npm run build",
     "test": "npm run test:unit && npm run test:e2e",
     "test:e2e": "node ./tests/runE2ETests.ts",
-    "test:unit": "node --test src/server/*.test.ts",
+    "test:unit": "node --test src/server/*.test.ts tests/unit/*.test.ts",
     "format": "oxfmt --config oxfmt.config.ts --check",
     "format:write": "oxfmt --config oxfmt.config.ts --write",
     "lint": "oxlint --config oxlint.config.ts --type-aware",
@@ -150,7 +150,16 @@
           "description": "A glob pattern relative to the workspace folder that selects files to lint. Leave empty to lint all supported files."
         }
       }
-    }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": [
+          ".textlintrc",
+          ".textlintrc.json"
+        ],
+        "url": "./schemas/textlintrc.schema.json"
+      }
+    ]
   },
   "activationEvents": [
     "onLanguage"
